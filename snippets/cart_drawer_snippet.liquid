@@ -1,0 +1,140 @@
+{% liquid
+  assign item_count = cart.item_count
+  assign progress_percentage = 0
+  assign next_goal_message = ''
+
+  if item_count == 0
+    assign progress_percentage = 0
+    assign next_goal_message = 'Buy 2 items for Free Shipping!'
+
+  elsif item_count == 1
+    assign progress_percentage = 20
+    assign next_goal_message = 'Add 1 more for Free Shipping!'
+
+  elsif item_count == 2
+    assign progress_percentage = 40
+    assign next_goal_message = 'Add 1 more for a Free Gift!'
+
+  elsif item_count == 3
+    assign progress_percentage = 60
+    assign next_goal_message = 'Add 1 more for 30% Off!'
+
+  elsif item_count == 4
+    assign progress_percentage = 80
+    assign next_goal_message = 'Add 1 more for a Product Gift!'
+
+  elsif item_count >= 5
+    assign progress_percentage = 100
+    assign next_goal_message = "Congrats! You've unlocked all rewards!"
+  endif
+%}
+
+<cart-drawer>
+  <div class="drawer_wrapper">
+    <div class="color-{{settings.drawer_background_color }} drawer_container">
+      <div class="drawer_header">
+        <div>
+          <span> {{ 'cart.cart_heading' | t }} </span> <span> {{ 'icon-close.svg' | inline_asset_content }} </span>
+        </div>
+        <div>
+          {{ next_goal_message }}
+        </div>
+        <div>
+          <div>
+            <div></div>
+            <span class="icon-truck-drawer"> {{ 'icon-truck.svg' | inline_asset_content }} </span>
+            <span class="icon-gift-drawer"> {{ 'icon-gift.svg' | inline_asset_content }} </span>
+            <span class="seal-percent-drawer"> {{ 'seal-percent.svg' | inline_asset_content }} </span>
+            <span class="icon-hoodie-drawer"> {{ 'icon-hoodie.svg' | inline_asset_content }} </span>
+          </div>
+        </div>
+      </div>
+      <div class="drawer_body_wrapper">
+        <div class="drawer_body">
+          {% for item in cart.items %}
+            <div class="drawer-item">
+              <div class="drawer-item_wrapper">
+                <div class="drawer-item__image">
+                  {% if item.image %}
+                    {{
+                      item.image
+                      | image_url: width: 200
+                      | image_tag:
+                        loading: 'lazy',
+                        sizes: '100',
+                        widths: '100,200',
+                        alt: item.title,
+                        class: 'drawer-img'
+                    }}
+                  {% endif %}
+                </div>
+
+                <div class="drawer-item__details">
+                  <p class="item-title">{{ item.product.title }}</p>
+                  {{ item.line_level_discount_allocations }}
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="item-variant">{{ item.properties }}</p>
+                  {%- endunless -%}
+                </div>
+              </div>
+
+              {% comment %}
+                cart Delete Area
+              {% endcomment %}
+              <div class="drawer_delte_button">{{ 'icon-delete.svg' | inline_asset_content }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="drawer_footer">
+        <div>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout">Checkout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</cart-drawer>
+
+{% style %}
+      .drawer_header div:nth-child(3) div div{
+      height:100%;
+      width:{{ progress_percentage }}%;
+
+      background:#F4320B;
+
+    }
+    .icon-truck-drawer{
+      top:-3;
+      left:18%;
+      {%if progress_percentage == 20  %}
+    background:#F4320B;
+
+      {% endif %}
+    }
+    .icon-gift-drawer{
+    top:-3;
+    left:38%;
+      {%if progress_percentage == 40  %}
+    background:#F4320B;
+      {% endif %}
+    }
+
+    .seal-percent-drawer{
+    top:-3;
+    left:58%;
+      {%if progress_percentage == 60  %}
+    background:#F4320B;
+      {% endif %}
+    }
+  .icon-hoodie-drawer{
+      top:-3;
+      left:78%;
+        {%if progress_percentage == 80  %}
+    background:#F4320B;
+      {% endif %}
+
+    }
+{% endstyle %}

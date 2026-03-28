@@ -1,0 +1,81 @@
+<div class="social_media_icon_wrapper">
+{% comment %}  Section start   {%endcomment %} 
+
+{% if settings.facebook != blank   %}
+<a href="{{ settings.facebook }}" target="_blank">
+{{ 'icon-facebook.svg' | inline_asset_content }}
+</a>
+{% endif %}
+
+{% if settings.twitter != blank  %}
+<a href="{{ settings.twitter }}" target="_blank">
+{{ 'icon-twitter.svg' | inline_asset_content }}
+
+</a>
+{% endif %}
+
+
+{% if settings.instagram != blank  %}
+<a href="{{ settings.instagram }}" target="_blank">
+{{ 'icon-instagram.svg' | inline_asset_content }}
+
+</a>
+{% endif %}
+
+{% if settings.linkedin != blank %}
+<a href="{{ settings.linkedin }}" target="_blank">
+{{ 'icon-linkedin.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+
+{% if settings.youtube != blank %}
+<a href="{{ settings.youtube }}" target="_blank">
+{{ 'icon-youtube.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+{% if settings.tikTok != blank %}
+<a href="{{ settings.tikTok }}" target="_blank">
+{{ 'icon-tiktok.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+
+{% if settings.pinterest != blank %}
+<a href="{{ settings.pinterest }}" target="_blank">
+{{ 'icon-printarest.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+{% if settings.snapchat != blank %}
+<a href="{{ settings.snapchat }}" target="_blank">
+{{ 'icon-snapchat.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+{% if settings.reddit != blank %}
+<a href="{{ settings.reddit }}" target="_blank">
+{{ 'icon-reddit.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+
+{% if settings.github != blank %}
+<a href="{{ settings.github }}" target="_blank">
+{{ 'icon-github.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+
+{% if settings.skype != blank %}
+<a href="{{ settings.skype }}" target="_blank">
+{{ 'icon-skype.svg' | inline_asset_content }}
+</a>
+{% endif  %}
+
+
+
+
+{% comment %}  Section finish  {%endcomment %} 
+</div>

@@ -1,0 +1,7 @@
+{%  for  item in cart.items %}
+ {{ item.title }}
+    {% endfor %}
+
+<div>
+    {{ cart.total_price }} -{{ cart.item_count  }}
+    </div>

@@ -1,0 +1,169 @@
+{% style %}
+  .navigation_bar {
+
+  padding-top:{{section.settings.padding_top }}px;
+  padding-bottom:{{ section.settings.padding_bottom }}px;
+
+  }
+{% endstyle %}
+
+{% assign my_menu_handle = section.settings.mega_menu_content_bottom_select %}
+
+<navigation-bar>
+  <div
+    id="section-{{ section.id }}"
+    class="
+      color-{{section.settings.select_color_scheme }} navigation_bar gradient isolate
+      {% if  section.settings.select_page_width =='page' %}page-width {% else %} device-width  {% endif %}
+    "
+  >
+    <div class="brand-container">
+      <a href="{{ shop.url }}">
+        {% if settings.brand_logo != blank %}
+          <img
+            src="{{ settings.brand_logo | image_url: width: settings.brand_logo_size , height:settings.brand_logo_size }}"
+            alt="{{ shop.name }}"
+            class="brand_logo"
+          >
+        {% else %}
+          <span class="brand_name">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+    </div>
+
+    {% comment %}
+      Mega Menu Area
+    {% endcomment %}
+    <div class="menu-container_wrapper">
+      {% for mainItem in linklists[my_menu_handle].links %}
+        <div class="menu-item-group">
+          <a href="{{ mainItem.url }}" class="parent-link"> {{ mainItem.title }} </a>
+
+          {% if mainItem.links != blank %}
+            <div class="color-{{ section.settings.mega_menu_color_scheme_select }} sub-menu-wrapper">
+              <ul>
+                {% for sub_menu in mainItem.links %}
+                  <li>
+                    <a href="{{ sub_menu.url }}" class="child-link-heading"> {{ sub_menu.title }} </a>
+
+                    <ul>
+                      {% for min_sub in sub_menu.links %}
+                        <li>
+                          <a href="{{ min_sub.url }}" class="child-link"> {{ min_sub.title }} </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {% comment %}
+      mega menu finish area
+    {% endcomment %}
+
+    <div class="icons-container">
+      {{ 'icon-search.svg' | inline_asset_content }}
+      {% if settings.cart_drawer_enable == true  %}
+      <span class="cart_drawer_button"> 
+ {{ 'icon-cart.svg' | inline_asset_content }}
+      </span>
+
+      {% else %}
+
+        <a href="{{ routes.cart_url }}"> {{ 'icon-cart.svg' | inline_asset_content }} </a>
+
+
+      {% endif %}
+      {{ 'icon-account.svg' | inline_asset_content }}
+    </div>
+  </div>
+</navigation-bar>
+
+{% schema %}
+{
+  "name": "Navigation Bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:navigation_bar.navigation_bar_color_scheme"
+    },
+    {
+      "type": "color_scheme",
+      "id": "select_color_scheme",
+      "label": "t:navigation_bar.navigation_bar_color_scheme_options",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:mega_menu.mega_menu_color_scheme"
+    },
+    {
+      "type": "color_scheme",
+      "id": "mega_menu_color_scheme_select",
+      "label": "t:mega_menu.mega_menu_color_scheme_select",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:home_hero.page_width"
+    },
+    {
+      "type": "select",
+      "id": "select_page_width",
+      "label": "t:home_hero.select_page_width",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:home_hero.select_page_width_page"
+        },
+        {
+          "value": "device",
+          "label": "t:home_hero.select_page_width_Device"
+        }
+      ],
+      "default": "device"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:mega_menu.mega_menu_content_bottom"
+    },
+    {
+      "type": "link_list",
+      "id": "mega_menu_content_bottom_select",
+      "label": "t:mega_menu.mega_menu_content_bottom_select",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }]
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+{% liquid
+ 
+  assign desktop_column = gridColumns | default: 4
+  assign tablet_column = tablet_column | default: 3 
+  assign mobile_column_count = mobile_column | default: 1
+
+
+  if desktop_column == 0
+    assign desktop_column = 1
+  endif
+  if tablet_column == 0
+    assign tablet_column = 1
+  endif
+  if mobile_column_count == 0
+    assign mobile_column_count = 1
+  endif
+
+  # Responsive Sizes Calculate kora
+  assign desktop_size = 100 | divided_by: desktop_column | append: 'vw'
+  assign tablet_size = 100 | divided_by: tablet_column | append: 'vw'
+  assign mobile_size = 100 | divided_by: mobile_column_count | append: 'vw'
+  
+  # Sizes string format thik kora
+  assign sizes = '(min-width: 1200px) ' | append: desktop_size | append: ', (min-width: 768px) ' | append: tablet_size | append: ', ' | append: mobile_size
+%}
+
+<cart-media>
+  <div class="cart_media_inner">
+    {% if product.featured_image != blank %}
+      <div class="cart_image_wrapper">
+        {% for image in product.images limit: 2 %}
+          {% liquid
+        
+            assign image_class = 'product-grid-image'
+            if forloop.index == 2
+              assign image_class = image_class | append: ' hover-image'
+            else
+              assign image_class = image_class | append: ' primary-image'
+            endif
+          %}
+          
+          {{ image | image_url: width: 800 | image_tag: 
+            loading: 'lazy',
+            alt: product.title,
+            sizes: sizes,
+            widths: '300, 400, 500, 600, 700, 800',
+            class: image_class
+          }}
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder_image product-grid-image' }}
+    {% endif %}
+  </div>
+</cart-media>
+
+{% style %}
+  .cart_image_wrapper {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .product-grid-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.5s ease; 
+  }
+
+
+  .hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; 
+    z-index: 1;
+  }
+
+  
+  .cart_image_wrapper:hover .hover-image {
+    opacity: 1;
+  }
+  
+
+{% endstyle %}

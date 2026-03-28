@@ -1,0 +1,212 @@
+{% liquid
+  # 1. Variable Assignment with Schema ID matching
+  # Note: Schema-te 'colum' spelling use kora hoyeche tai ekhaneo tai thakbe
+  assign dextop_column = section.settings.dextop_colum | default: 4
+  assign tablet_column = section.settings.tablet_column | default: 3
+  assign mobile_column = section.settings.mobile_colum | default: 2
+
+  # 2. Safety Check (Zero thakle layout bhenge jay, tai 1 default)
+  if dextop_column == 0
+    assign dextop_column = 1
+  endif
+  if tablet_column == 0
+    assign tablet_column = 1
+  endif
+  if mobile_column == 0
+    assign mobile_column = 1
+  endif
+
+  # 3. Size calculation for Responsive Images
+  assign dextop_size = 100 | divided_by: dextop_column | append: 'vw'
+  assign tablet_size = 100 | divided_by: tablet_column | append: 'vw'
+  assign mobile_size = 100 | divided_by: mobile_column | append: 'vw'
+
+  assign sizes = '(min-width: 1200px) ' | append: dextop_size | append: ', (min-width: 768px) ' | append: tablet_size | append: ', ' | append: mobile_size
+%}
+
+{% assign collectionll = section.settings.collection_list %}
+
+<feature-collection>
+  <div
+    class="color-{{ section.settings.color }} feature_collection_wrapper {% if section.settings.page_width == 'page' %} page-width {% else %} device-width {% endif %}"
+    id="section-{{ section.id }}"
+  >
+    {% for collection in collectionll %}
+      <a class="collection_item" href="{{ collection.url }}">
+        {%- if collection.featured_image != blank -%}
+          {{
+            collection.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '200, 400, 600, 800, 1000, 1200, 1400',
+              sizes: sizes,
+              class: 'collection_feature_image',
+              loading: 'lazy',
+              alt: collection.title
+            | escape
+          }}
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'placeholder_svg collection_feature_image' }}
+        {%- endif -%}
+      </a>
+    {% endfor %}
+  </div>
+</feature-collection>
+
+{% style %}
+
+   .feature_collection_wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      display: grid;
+      gap: {{ section.settings.gap }}px;
+
+      grid-template-columns: repeat({{ dextop_column }}, 1fr);
+      align-items: start;
+
+    }
+
+
+    .collection_item {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden; 
+      position: relative;
+      display: block;
+
+    }
+
+   
+    .collection_feature_image {
+      width: 100%;
+      height: 100%; 
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+      transform: scale(1);
+    }
+
+  
+    .collection_item:hover .collection_feature_image {
+      transform: scale(1.1);
+    }
+
+
+
+
+    @media screen and (min-width: 768px) and (max-width: 1023px) {
+    .feature_collection_wrapper {
+        grid-template-columns: repeat({{ tablet_column }}, 1fr);
+      }
+    }
+
+
+    @media screen and (max-width: 767px) {
+     .feature_collection_wrapper {
+        grid-template-columns: repeat({{ mobile_column }}, 1fr);
+      }
+    }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Feature Collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection Settings"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collection List"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color",
+      "label": "Choose Color Scheme"
+    },
+    {
+      "type": "select",
+      "id": "page_width",
+      "label": "Page Width",
+      "default": "page",
+      "options": [
+        { "value": "page", "label": "Page" },
+        { "value": "device", "label": "Device" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing & Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between items",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Grid Columns"
+    },
+    {
+      "type": "range",
+      "id": "dextop_colum",
+      "label": "Desktop Grid Column",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "tablet_column",
+      "label": "Tablet Grid Column",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "mobile_colum",
+      "label": "Mobile Grid Column",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 2
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Collection"
+    }
+  ]
+}
+{% endschema %}

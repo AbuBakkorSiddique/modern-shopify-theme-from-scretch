@@ -1,0 +1,136 @@
+{% style %}
+  .announcement_bar_wrapper{
+    padding-top:{{section.settings.padding_top }}px;
+    padding-bottom:{{section.settings.padding_bottom }}px;
+
+
+  }
+{% endstyle %}
+
+<div
+  class="
+    color-{{ section.settings.announcement_bar_color_scheme }}
+    announcement_bar_wrapper gradient isolate
+
+    {% if section.settings.select_page_width == 'page'  %} page-width {%else %} device-width  {% endif %}
+  "
+  id="section-{{ section.id }}"
+>
+  {% comment %}
+    Social Media Icons
+  {% endcomment %}
+
+  <div>
+    {% if settings.social_media_enable == 'enable' %}
+      {% render 'social_media' %}
+    {% endif %}
+  </div>
+
+  {% comment %}
+    announmcement Heading
+  {% endcomment %}
+
+  <div class="announcement_bar_heading ">
+    {% for block in section.blocks %}
+      {% if block.settings.announcement_bar_url != blank %}
+        <a href="{{ block.settings.announcement_bar_url }}">
+          {{ block.settings.announcementBar_Heading }}
+        </a>
+      {% else %}
+        {{ block.settings.announcementBar_Heading }}
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% comment %}
+    announcement Language Selector
+  {% endcomment %}
+
+  <div>
+    {% if settings.language_selector_enable == 'enable' or settings.courrency_selector_enable == 'enable' %}
+      {% render 'localization' %}
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:announcement_bar.announcement_bar_color_scheme"
+    },
+    {
+      "type": "color_scheme",
+      "id": "announcement_bar_color_scheme",
+      "label": "t:announcement_bar.announcement_bar_color_scheme_options",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.page_width"
+    },
+    {
+      "type": "select",
+      "id": "select_page_width",
+      "label": "t:announcement_bar.select_page_width",
+      "options": [
+        {
+          "value": "device",
+          "label": "t:announcement_bar.select_page_width_device"
+        },
+        {
+          "value": "page",
+          "label": "t:announcement_bar.select_page_width_page"
+        }
+      ],
+      "default": "device"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement_bar_item",
+      "name": "Announcement Bar Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "announcementBar_Heading",
+          "label": "Text",
+          "default": "This is Announcement Bar"
+        },
+        {
+          "type": "url",
+          "id": "announcement_bar_url",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

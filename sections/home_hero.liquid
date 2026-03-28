@@ -1,0 +1,201 @@
+{% style %}
+     .home_hero_section{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding-bottom:{{ section.settings.padding_bottom }}px;
+      padding-top:{{ section.settings.padding_top }}px;
+      min-height:80vh;
+      background-image:url('{{ section.settings.background_image | image_url }}');
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+
+
+     }
+
+
+     .home_hero_section_content{
+
+     
+      width:80%;
+      display:flex;
+      flex-direction:column;
+       justify-content:{{section.settings.justify_content}};
+      align-items:{{  section.settings.text_alignment}};
+      font-family:var(--font-body-famify);
+      font-weight:var(--font-body-weight);
+      font-style:var(--font-body-style);
+      font-size:calc(var(--font-body-scale) * 1rem);
+
+
+      gap:20px;
+      {% if section.settings.text_alignment =='center' %}
+      text-align:center;
+       {% elsif section.settings.text_alignment =='start' %}
+
+    text-align:start;
+    {% else %}
+      text-align:end;
+      {% endif %}
+     }
+
+
+  @media screen and (max-width:768px) {
+
+
+
+  .home_hero_section_content{
+   font-size:calc(var(--font-body-scale) * 0.7rem);
+    width:95%;
+  }
+
+  }
+{% endstyle %}
+
+<home-hero>
+  <div
+    id="section-{{ section.id }}"
+    class="
+      color-{{ section.settings.select_color_scheme }}
+      home_hero_section
+      {% if  section.settings.select_page_width == 'page' %} page-width {% else %} device-width  {% endif %}
+    "
+  >
+    <div class="home_hero_section_content">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</home-hero>
+
+{% schema %}
+{
+  "name": "t:home_hero.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:home_hero.heading_content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "select_color_scheme",
+      "label": "t:home_hero.select_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:home_hero.enable_carosule_content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carosule",
+      "label": "t:home_hero.enable_carosule",
+      "default": false
+    },
+
+    {
+      "type": "header",
+      "content": "t:home_hero.page_width"
+    },
+    {
+      "type": "select",
+      "id": "select_page_width",
+      "label": "t:home_hero.select_page_width",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:home_hero.select_page_width_page"
+        },
+        {
+          "value": "device",
+          "label": "t:home_hero.select_page_width_Device"
+        }
+      ],
+      "default": "device"
+    },
+    {
+      "type": "header",
+      "content": "t:home_hero.home_hero_align"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "t:home_hero.text_alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "label": "t:home_hero.justify_content",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:home_hero.bakcground_image"
+    }
+  ],
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [
+    {
+      "name": "t:home_hero.name"
+    }
+  ]
+}
+{% endschema %}

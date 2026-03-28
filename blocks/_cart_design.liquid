@@ -1,0 +1,45 @@
+{% assign select_product = block.settings.product %}
+
+<a href="{{ select_product.url }}" class="color-{{ settings.cart_color }} cart_wrapper" {{ block.shopify_attributes }}>
+  {% render 'product_media',
+    product: select_product,
+    gridColumns: gridColumns,
+    tablet_column: tablet_column,
+    mobile_column: mobile_column
+  %}
+
+  {% content_for 'blocks' %}
+</a>
+
+{% style %}
+  .cart_wrapper {
+    cursor: pointer;
+    text-decoration: none;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "t:theme_blocks.cart_design_name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "blocks": [
+    { "type": "text" },
+    { "type": "_product_price" },
+    { "type": "_product_description" },
+    { "type": "_product_addtocart_Button" },
+
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "t:theme_blocks.cart_design_name"
+    }
+  ]
+}
+{% endschema %}

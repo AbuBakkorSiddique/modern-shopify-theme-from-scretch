@@ -1,0 +1,176 @@
+{% liquid
+  assign footer_menus = section.settings.footer_menus
+%}
+
+<footer-section>
+  <div
+    class="
+      color-{{ section.settings.color }} footer_section_wrapper
+      {% if section.settings.page_width == 'page' %}  page-width {% else %} device-width {% endif %}
+    "
+  >
+    {% comment %}
+      footer section main
+    {% endcomment %}
+    <div class="footer_parent_div">
+      {% comment %}  brnad logo {% endcomment %}
+      <div>
+        <a href="{{ shop.url }}">
+          {% if settings.brand_logo != blank %}
+            <img
+              src="{{ settings.brand_logo | image_url: width: settings.brand_logo_size , height:settings.brand_logo_size }}"
+              alt="{{ shop.name }}"
+              class="brand_logo"
+            >
+          {% else %}
+            <span class="brand_name">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+
+        {% comment %}
+          footer content
+        {% endcomment %}
+        {{ section.settings.footer_content }}
+
+        {% comment %}
+          localigation 
+        {% endcomment %}
+
+        {%render 'localization' %}
+
+        {% comment %}
+          social media brother
+        {% endcomment %}
+        {% render 'social_media' %}
+      </div>
+      {% comment %}
+        footer menus
+      {% endcomment %}
+      <div>
+        <h5>Footer Menu</h5>
+        <ul>
+          {% for menu in linklists[footer_menus].links %}
+            <li>
+              <a href="{{ menu.url }}"> {{ menu.title }} </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% comment %}
+        ligal policies
+      {% endcomment %}
+
+      <div>
+        <h5>Privacy</h5>
+        <ul>
+          {% for ligalpolicy in shop.policies %}
+            <li>
+              <a href="{{ ligalpolicy.url }}"> {{ ligalpolicy.title }} </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% comment %}
+      footer Section Currency
+    {% endcomment %}
+    <div class="footer_section_currency_wrapper">
+      <ul class="list-payment" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li class="list-payment__item">
+            {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer-section>
+
+{% style %}
+  .footer_section_wrapper{
+    padding-top:{{ section.settings.padding_top }}px;
+    padding-bottom:{{ section.settings.padding_bottom }}px;
+
+
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Footer Content"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_content",
+      "label": "Footer Content"
+    },
+    {
+      "type": "header",
+      "content": "t:feature_section.first_conent"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color",
+      "label": "t:feature_section.choose_color",
+      "default": "scheme-6"
+    },
+    {
+      "type": "header",
+      "content": "t:feature_section.page_width"
+    },
+    {
+      "type": "select",
+      "id": "page_width",
+      "label": "t:feature_section.select_page_width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "device",
+          "label": "Device"
+        }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+
+    {
+      "type": "link_list",
+      "id": "footer_menus",
+      "label": "Footer Menus"
+    }
+  ],
+  "blocks": []
+}
+{% endschema %}

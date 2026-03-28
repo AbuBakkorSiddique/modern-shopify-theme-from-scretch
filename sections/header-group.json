@@ -1,0 +1,51 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement_bar",
+      "blocks": {
+        "announcement_bar_item_TGmL3P": {
+          "type": "announcement_bar_item",
+          "settings": {
+            "announcementBar_Heading": "This is Announcement Bar",
+            "announcement_bar_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_bar_item_TGmL3P"
+      ],
+      "settings": {
+        "announcement_bar_color_scheme": "scheme-5",
+        "select_page_width": "device",
+        "padding_top": 5,
+        "padding_bottom": 5
+      }
+    },
+    "navigationbar": {
+      "type": "navigationbar",
+      "settings": {
+        "select_color_scheme": "scheme-2",
+        "mega_menu_color_scheme_select": "",
+        "select_page_width": "device",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mega_menu_content_bottom_select": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "navigationbar"
+  ]
+}

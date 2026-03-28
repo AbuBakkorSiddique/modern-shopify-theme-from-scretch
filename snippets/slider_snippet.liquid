@@ -1,0 +1,135 @@
+{% liquid
+  # Column count handle kora
+  assign dextop_slide = dextop_slide | default: 2
+  assign mobile_slide = mobile_slide | default: 1
+
+  if dextop_slide == 0
+    assign dextop_slide = 1
+  endif
+
+  if mobile_slide == 0
+    assign mobile_slide = 1
+  endif
+
+  # Size calculate kora
+  assign dextop_size = 50 | divided_by: dextop_slide | append: 'vw'
+
+  assign mobile_size = 100 | divided_by: mobile_slide | append: 'vw'
+
+  assign sizes = ' (min-width: 768px) ' | append: dextop_size | append: ', ' | append: mobile_size
+%}
+
+<slider-snippet dextop-slide="{{ dextop_slide }}" mobile-slide="{{ mobile_slide }}" three-dots="{{ three_dots }}">
+  <div class="swiper swiper_parent">
+    <div class="swiper-wrapper">
+      {% for product in product_list %}
+        <div class="swiper-slide modern_slider">
+          {% comment %}
+            product image
+          {% endcomment %}
+          <div>
+            {% if product.featured_image != blank %}
+              {{
+                product.featured_image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '200, 300, 400, 500, 600,700,800',
+                  sizes: sizes,
+                  class: 'modern_slider_image',
+                  loading: 'lazy',
+                  alt: product.alt
+                | escape
+              }}
+
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'modern_slider_image' }}
+            {% endif %}
+          </div>
+
+          {% comment %}
+            product title
+          {% endcomment %}
+
+          <h3 class="modern_slider_title">{{ product.title }}</h3>
+          {% comment %}
+            description
+          {% endcomment %}
+
+          {% comment %}
+            price
+          {% endcomment %}
+          <div class="modern_slider_wrapper">
+            <h3 class="modern_slider_price">{{ product.price | money }}</h3>
+            {% form 'product', product %}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+              <button type="submit" class="modern_slider_button">
+                {{ 'icon-cart.svg' | inline_asset_content }}
+              </button>
+            {% endform %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</slider-snippet>
+
+{% style %}
+  .swiper_parent {
+    width: calc(50vw - 10px);
+    /* border:1px solid red; */
+    height: auto;
+  }
+  .modern_slider{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+
+  .modern_slider_image {
+    width: 100%;
+    height: auto;
+    aspect: 4/3;
+    display: block;
+    border-radius: 7px;
+  }
+
+  .modern_slider_title {
+    font-size: calc(var(--font-body-scale) * 0.8rem);
+  }
+  .modern_slider_price {
+    font-size: calc(var(--font-body-scale) * 0.7rem);
+  }
+  .modern_slider_wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 5px;
+  }
+
+  .modern_slider_button {
+    text-decoration: none;
+    color: #ffffff;
+    background: #000000;
+    padding: 6px 12px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+  }
+
+  .modern_slider_button svg {
+    height: 15px;
+    width: 15px;
+    fill: #ffffff;
+    stroke: #ffffff;
+  }
+  @media screen and (max-width: 767px) {
+    .swiper_parent {
+      width: calc(100vw - 12px);
+    }
+  }
+{% endstyle %}

@@ -1,0 +1,80 @@
+{%- liquid
+  assign raw_price = block.settings.product.price | default: 0
+
+  if block.settings.without_currency
+    assign formatted_price = raw_price | money_without_currency
+
+  elsif block.settings.money_with_currency
+    assign formatted_price = raw_price | money_with_currency
+
+  else
+    assign formatted_price = raw_price | money
+  endif
+
+  if block.settings.money_without_tralling_zeros
+    assign formatted_price = formatted_price | replace: '.00', '' | replace: ',00', ''
+  endif
+-%}
+
+<div class="cart_price_wrapper">
+  {% if block.settings.product.compare_at_price != blank   %}
+  <del> {{ block.settings.product.compare_at_price | money | replace : ".00" | replace:",00", " " }} </del>
+
+  {% endif %}
+  <span class="cart-price"> {{ formatted_price }} </span>
+</div>
+
+{% style %}
+  .cart_price_wrapper {
+    display: flex;
+    gap:15px;
+    align-items: center;
+    
+  }
+  .cart-price {
+    font-size: calc(var(--font-body-scale) * 0.9rem);
+  }
+
+  @media screen and (max-width: 767px) {
+    .cart-price {
+      font-size: calc(var(--font-body-scale) * 0.6rem);
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Product Price ",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "money_with_currency",
+      "label": "Money With Currency",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "without_currency",
+      "label": "Without Currency",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "money_without_tralling_zeros",
+      "label": "With Without Tralling Zeros",
+      "default": false
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Product Price "
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,246 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "home_hero": {
+      "type": "home_hero",
+      "blocks": {
+        "text_kayxci": {
+          "type": "text",
+          "name": "t:theme_blocks.heading_name",
+          "settings": {
+            "heading_angkertag_select": "h2",
+            "text": "This is Heading"
+          },
+          "blocks": {}
+        },
+        "text_wqaCXN": {
+          "type": "text",
+          "name": "t:theme_blocks.heading_name",
+          "settings": {
+            "heading_angkertag_select": "h4",
+            "text": "This is sub Heading"
+          },
+          "blocks": {}
+        },
+        "text_3gVD46": {
+          "type": "text",
+          "name": "t:theme_blocks.heading_name",
+          "settings": {
+            "heading_angkertag_select": "p",
+            "text": "The standard lorem ipsum passage has been a printer's friend for centuries. Like stock photos today, it served as a placeholder for actual content. The original text comes from Cicero's philosophical work \"De Finibus Bonorum et Malorum,\" written in 45 BC."
+          },
+          "blocks": {}
+        },
+        "button_QwNkPX": {
+          "type": "button",
+          "name": "t:theme_blocks.button_name",
+          "settings": {
+            "parimary_button_link": "/",
+            "parimary_button_text": "Shop Now",
+            "secondary_button_link": "/",
+            "secondary_button_text": "Shop Now"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_kayxci",
+        "text_wqaCXN",
+        "text_3gVD46",
+        "button_QwNkPX"
+      ],
+      "settings": {
+        "select_color_scheme": "scheme-1",
+        "enable_carosule": false,
+        "select_page_width": "device",
+        "text_alignment": "center",
+        "justify_content": "center",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "background_image": "shopify://shop_images/theme_cover_image.jpg"
+      }
+    },
+    "feature_section": {
+      "type": "feature_section",
+      "blocks": {
+        "feature_item_LcaVUy": {
+          "type": "feature_item",
+          "settings": {
+            "feature_image": "shopify://shop_images/client-logo-5.png"
+          }
+        },
+        "feature_item_TGgyGX": {
+          "type": "feature_item",
+          "settings": {
+            "feature_image": "shopify://shop_images/client-logo-4.png"
+          }
+        },
+        "feature_item_bQRxjq": {
+          "type": "feature_item",
+          "settings": {
+            "feature_image": "shopify://shop_images/client-logo-2.png"
+          }
+        },
+        "feature_item_b8WgFT": {
+          "type": "feature_item",
+          "settings": {
+            "feature_image": "shopify://shop_images/client-logo-4_1.png"
+          }
+        },
+        "feature_item_dRikha": {
+          "type": "feature_item",
+          "settings": {
+            "feature_image": "shopify://shop_images/client-logo-5.png"
+          }
+        }
+      },
+      "block_order": [
+        "feature_item_LcaVUy",
+        "feature_item_TGgyGX",
+        "feature_item_bQRxjq",
+        "feature_item_b8WgFT",
+        "feature_item_dRikha"
+      ],
+      "settings": {
+        "color": "",
+        "page_width": "page",
+        "padding_top": 18,
+        "padding_bottom": 18,
+        "ratio": 36
+      }
+    },
+    "tradi_product": {
+      "type": "tradi_product",
+      "settings": {
+        "primary_button": "shopify://products/app-test-product",
+        "primary_button_label": "Explore Home",
+        "secondary_button": "shopify://products/both-physical-and-online",
+        "secondary_button_label": "Watch Video",
+        "button_heading": "We treat your home journey like is our own.",
+        "heading": "Find your next home with just a few clients.",
+        "select_iamge": "shopify://shop_images/Component_1_7.png",
+        "product_list": [
+          "both-physical-and-online",
+          "custom-demo-product",
+          "post-cart"
+        ],
+        "color": "scheme-1",
+        "page_width": "page",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "dextop_slide_no": 2,
+        "mobile_slide_no": 1,
+        "three_dots": true
+      }
+    },
+    "feature_product": {
+      "type": "feature_product",
+      "blocks": {
+        "cart_design": {
+          "type": "_cart_design",
+          "static": true,
+          "settings": {
+            "product": "{{ closest.product }}"
+          },
+          "blocks": {
+            "text_PMELcg": {
+              "type": "text",
+              "name": "t:theme_blocks.heading_name",
+              "settings": {
+                "heading_angkertag_select": "h5",
+                "text": "{{ closest.product.title }}"
+              },
+              "blocks": {}
+            },
+            "product_price_WJYjgR": {
+              "type": "_product_price",
+              "name": "Product Price ",
+              "settings": {
+                "product": "{{ closest.product }}",
+                "money_with_currency": true,
+                "without_currency": false,
+                "money_without_tralling_zeros": true
+              },
+              "blocks": {}
+            },
+            "product_description_MWDPBV": {
+              "type": "_product_description",
+              "name": "product Description ",
+              "disabled": true,
+              "settings": {
+                "product_description": "{{ closest.product }}"
+              },
+              "blocks": {}
+            },
+            "product_addtocart_button_fpB8zP": {
+              "type": "_product_addtocart_button",
+              "name": "Add To cart Button",
+              "settings": {
+                "product": "{{ closest.product }}"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_PMELcg",
+            "product_price_WJYjgR",
+            "product_description_MWDPBV",
+            "product_addtocart_button_fpB8zP"
+          ]
+        }
+      },
+      "settings": {
+        "product_list": [
+          "app-test-product",
+          "both-physical-and-online",
+          "business-cards-14pt-profit-maximizer",
+          "custom-demo-product",
+          "gift-card"
+        ],
+        "color": "scheme-5",
+        "page_width": "page",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "display_type": "grid",
+        "grid_column": 4,
+        "grid_row": 0,
+        "gap": 10,
+        "tablet_grid_column": 3,
+        "mobile_grid_column": 2
+      }
+    },
+    "feature_collection": {
+      "type": "feature_collection",
+      "settings": {
+        "collection_list": [
+          "automated-collection",
+          "frontpage",
+          "hydrogen"
+        ],
+        "color": "",
+        "page_width": "page",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "gap": 15,
+        "dextop_colum": 4,
+        "tablet_column": 3,
+        "mobile_colum": 2
+      }
+    }
+  },
+  "order": [
+    "home_hero",
+    "feature_section",
+    "tradi_product",
+    "feature_product",
+    "feature_collection"
+  ]
+}

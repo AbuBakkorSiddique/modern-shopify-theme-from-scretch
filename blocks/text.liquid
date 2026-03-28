@@ -1,0 +1,63 @@
+{% style %}
+  .text-block {
+    padding: 0;
+    margin: 0;
+    
+  }
+{% endstyle %}
+
+<{{ block.settings.heading_angkertag_select }} class="text-block" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</{{ block.settings.heading_angkertag_select }}>
+
+{% schema %}
+{
+  "name": "t:theme_blocks.heading_name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "heading_angkertag_select",
+      "label": "t:theme_blocks.heading_angkertag_select",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:theme_blocks.heading_text",
+      "default": "Heading "
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "t:theme_blocks.heading_name"
+    }
+  ]
+}
+{% endschema %}

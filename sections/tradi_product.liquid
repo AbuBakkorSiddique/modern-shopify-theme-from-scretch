@@ -1,0 +1,399 @@
+
+{% liquid
+  assign product_list = section.settings.product_list
+
+  assign dextop_column = section.settings.dextop_colum | default: 4
+  assign tablet_column = section.settings.tablet_column | default: 3
+  assign mobile_column = section.settings.mobile_colum | default: 2
+
+  if dextop_column == 0
+    assign dextop_column = 1
+  endif
+  if tablet_column == 0
+    assign tablet_column = 1
+  endif
+  if mobile_column == 0
+    assign mobile_column = 1
+  endif
+
+  assign dextop_size = 100 | divided_by: dextop_column | append: 'vw'
+  assign tablet_size = 100 | divided_by: tablet_column | append: 'vw'
+  assign mobile_size = 100 | divided_by: mobile_column | append: 'vw'
+
+  assign sizes = '(min-width: 1200px) ' | append: dextop_size | append: ', (min-width: 768px) ' | append: tablet_size | append: ', ' | append: mobile_size
+  assign select_image = section.settings.select_iamge
+  assign dextop_slide = section.settings.dextop_slide_no
+  assign mobile_slide = section.settings.mobile_slide_no
+  assign three_dots = section.settings.three_dots
+%}
+
+<tradi-product>
+  <div
+    class="
+      color-{{ section.settings.color }} trandi_product_wrapper
+      {%  if  section.settings.page_width == 'page' %}page-width {% else %} device-width   {% endif %}
+    "
+  >
+    {% comment %}
+      Heading Section
+    {% endcomment %}
+    <div class="tradi_product_heading">
+      <div>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+      <div>
+        <p>{{ section.settings.button_heading }}</p>
+
+        <div>
+          <a href="{{section.settings.primary_button }}" class="primary-button ">
+            {{ section.settings.primary_button_label }}
+          </a>
+
+          <a href="{{section.settings.secondary_button }}" class="secondary-button ">
+            {{ 'icon-play.svg' | inline_asset_content }}
+            {{ section.settings.secondary_button_label }}
+          </a>
+        </div>
+      </div>
+    </div>
+    {% comment %}
+      Image & product slider section
+    {% endcomment %}
+    <div class="trandi_product_body">
+      <div>
+        {% if select_image != blank %}
+          {{
+            select_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '200, 400, 600, 800, 1000, 1200, 1400',
+              sizes: sizes,
+              class: 'trandi_product_body_image',
+              loading: 'lazy',
+              alt: select_image.title
+            | escape
+          }}
+
+        {% else %}
+          {{ 'collection-1' | placeholder_svg_tag: 'placeholder_svg collection_feature_image' }}
+        {% endif %}
+      </div>
+
+      <div>
+        {% render 'slider_snippet', product_list: product_list,dextop_slide:dextop_slide,mobile_slide:mobile_slide,three_dots:three_dots %}
+      </div>
+    </div>
+  </div>
+</tradi-product>
+
+{% style %}
+  .trandi_product_wrapper{
+   padding-top:{{ section.settings.padding_top }}px;
+   padding-bottom:{{section.settings.padding_bottom }}px;
+   display:flex;
+   flex-direction:column;
+   padding-left:20px;
+   padding-right:20px;
+   font-family:var(--font-body-famify);
+   font-weight:var(--font-body-weight);
+   font-style:var(--font-body-style);
+   font-size:calc(var(--font-body-scale)*1rem);
+
+
+
+    }
+
+    .tradi_product_heading{
+
+
+
+      display:grid;
+      grid-template-columns:repeat(2,1fr)
+
+    }
+
+  .tradi_product_heading div:nth-child(1){
+
+      display:flex;
+      justify-content:start;
+      align-items:center;
+  }
+
+  .tradi_product_heading div:nth-child(1) h2 {
+  font-size:calc(var(--font-body-scale)*2.7rem);
+  line-height:100%;
+  font-weight:600;
+
+
+  }
+
+  .tradi_product_heading div:nth-child(2){
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:start;
+      padding-left:10px;
+      gap:5px;
+  }
+
+
+  .tradi_product_heading div:nth-child(2) div  {
+      display: flex;
+      flex-direction: row;
+
+      justify-content:start;
+      gap: 15px;
+
+  }
+
+  .tradi_product_heading div:nth-child(2) div a:nth-child(2){
+  color:rgb(var( --color-text));
+   border:1px solid rgb(var( --color-text));
+  }
+  .tradi_product_heading div:nth-child(2) div a:nth-child(1){
+    color:#000000;
+  }
+
+  .tradi_product_heading div:nth-child(2) div a{
+    text-decoration:none;
+    border-radius:25px;
+
+    padding:5px 15px;
+
+   font-size:calc(var(--font-body-scale)*0.6rem);
+
+
+  }
+
+  .tradi_product_heading div:nth-child(2) div a svg{
+    height:12px;
+    width:12px;
+  }
+
+  .tradi_product_heading div:nth-child(2) div a:nth-child(1){
+    background:rgb(0, 232, 206);
+    border:none;
+  }
+  .tradi_product_heading div:nth-child(2) div a:nth-child(2){
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    gap:2px;
+  }
+
+  .tradi_product_heading div:nth-child(2) p {
+  font-size:calc(var(--font-body-scale)*0.7rem);
+  padding:0;
+  margin:0;
+
+
+
+  }
+  .trandi_product_body{
+   display:grid;
+      grid-template-columns:repeat(2,1fr);
+
+
+  }
+  .trandi_product_body div:nth-child(1){
+      padding:8px;
+  }
+
+
+  .trandi_product_body_image{
+  width:100%;
+  height:auto;
+
+  display:block;
+  object-fit:contain;
+  aspect-ratio:3/2;
+
+  }
+
+  @media screen and (min-width:768px) and (max-width:1023px) {
+
+  .tradi_product_heading div:nth-child(1) h2 {
+  font-size:calc(var(--font-body-scale)*1.7rem);
+  line-height:100%;
+  font-weight:600;
+  margin-bottom:8px;
+
+
+  }
+
+  }
+
+
+@media screen and (max-width:767px) {
+
+ .tradi_product_heading,
+   .trandi_product_body{
+   grid-template-columns:1fr ;
+
+
+   }
+.trandi_product_wrapper{
+  padding-left:4px;
+  padding-right:4px;
+}
+
+  .tradi_product_heading div:nth-child(1) h2 {
+  font-size:calc(var(--font-body-scale)*1.3rem);
+  line-height:100%;
+  font-weight:600;
+  margin-bottom:8px;
+
+
+  }
+
+    .tradi_product_heading div:nth-child(2){
+  
+      padding-left:2px;
+      
+  }
+}
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Tradi Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "url",
+      "id": "primary_button",
+      "label": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button",
+      "label": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "text",
+      "id": "button_heading",
+      "label": "Button Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "select_iamge",
+      "label": "Select Image"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Product List"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color",
+      "label": "t:feature_section.choose_color"
+    },
+    {
+      "type": "header",
+      "content": "t:feature_section.page_width"
+    },
+    {
+      "type": "select",
+      "id": "page_width",
+      "label": "t:feature_section.select_page_width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "device",
+          "label": "Device"
+        }
+      ]
+    },
+
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },{
+    "type": "header",
+    "content": "Slide"
+    },
+    {
+    "type": "range",
+    "id":"dextop_slide_no",
+    "label": "Dextop Slide",
+    "min":0,
+    "max": 20,
+    "step": 1,
+    "default":2
+    
+    },
+      {
+    "type": "range",
+    "id":"mobile_slide_no",
+    "label": "Mobile Slide",
+    "min":0,
+    "max": 20,
+    "step": 1,
+    "default":1
+    
+    },
+    {
+    "type": "checkbox",
+    "id": "three_dots",
+    "label": "Three Dots",
+    "default":true
+    
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Tradi Product"
+    }
+  ]
+}
+{% endschema %}

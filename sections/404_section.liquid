@@ -1,0 +1,157 @@
+
+
+
+<div class="color-{{section.settings.color }}
+    not_found_page
+    {% if section.settings.page_width == 'page' %} page-width {% else %} device-width {% endif %}
+    
+    ">
+ {% if section.settings.select_image != blank  %}   
+{{ section.settings.select_image | image_url: width: 1200 | image_tag: 
+  alt: '404 Image', 
+  class: 'not_found_image',
+  widths: '300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200',
+  sizes: '(min-width: 1200px) 1400px, (min-width: 768px) 768px, 100vw' 
+}}
+
+{% else %}
+{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder_image not_found_image' }}
+
+{% endif %}
+
+
+<a href="{{ routes.root_url }}" class="not_found_button">{{ section.settings.button_text }}</a>
+</div>
+
+
+{% style %}
+  .not_found_page{
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    margin:0;
+    display:flex;
+     position:relative;
+     
+    
+  }
+
+  .not_found_image{
+    width:100%;
+    height:auto;
+    object-fit:cover;
+    aspect-ratio:3/1;
+   
+    display:block;
+    
+  }
+
+  .not_found_button{
+    position:absolute;
+    transform:translate(-50%, -50%);
+   left:50%;
+   top:50%;
+   background:#000000;
+   color:#ffffff;
+   padding:6px 15px;
+   text-decoration:none;
+    border-radius:8px;
+    font-size:var(--font-body-scale);
+    font-family:var(--font-body-famify);
+    
+  }
+
+  @media screen and (max-width:767px){
+    .not_found_image{
+     aspect-ratio:16/9;
+    }
+    .not_found_button{
+      font-size:calc(var(--font-body-scale) * 0.6rem);
+      
+    }
+  }
+
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "404 Page",
+  "tag":"section",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "t:feature_section.first_conent"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color",
+      "label": "t:feature_section.choose_color"
+    },
+    {
+      "type": "header",
+      "content": "t:feature_section.page_width"
+    },
+    {
+      "type": "select",
+      "id": "page_width",
+      "label": "t:feature_section.select_page_width",
+      "default": "page",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "device",
+          "label": "Device"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.select_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:announcement_bar.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:announcement_bar.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+    "type": "header",
+    "content": "Content"
+    
+    },
+    {
+    "type": "image_picker",
+    "id": "select_image",
+    "label": "Select Image"
+    
+    
+    },
+    {
+    "type": "text",
+    "id": "button_text",
+    "label": "Button Label"
+    
+    }
+
+
+  ],
+  "blocks": []
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+<cart-addtocart>
+
+<div class=" ">
+<a href="{{ block.settings.product.url }}" >  add to cart </a>
+
+</div>
+
+
+  </cart-addtocart>
+
+
+{% schema %}
+{
+  "name": "Add To cart Button",
+  "settings": [
+{
+"type": "product",
+"id": "product",
+"label": "Product"
+
+}
+
+
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Add To cart Button"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<div class="localization_wrapper">
+
+ {% if settings.courrency_selector_enable == 'enable' %}
+  <div>
+    <!-- Currency Country  Selector -->
+
+{% form  'localization' %}
+
+  <select name="country" id="CountrySelector" class="localization__input localization__input--country" >
+  {% for country in localization.available_countries %}
+
+    <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }})</option>
+     
+   
+    {% endfor %}
+
+    </select>
+
+
+
+  {% endform %} 
+
+
+
+
+    
+
+  </div>
+ {% endif %}
+
+{% if settings.language_selector_enable == 'enable' %}
+  <div>
+    <!-- Language Selector -->
+     
+  {%  form 'localization' %}
+
+    <select name="language" id="LanguageSelector" class="localization__input localization__input--language" >
+{%  for  language in localization.available_languages %}
+<option value="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>{{ language.name }}</option>
+  {%endfor  %}
+
+  </select>
+
+
+  {% endform  %}
+
+
+  </div>
+{% endif %}
+</div>
